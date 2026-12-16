@@ -7,6 +7,7 @@ import { getOrCreateUser, checkSubscriptionAccess } from "@/lib/db/get-user"
 import { anthropic, SAFETY_PREAMBLE } from "@/lib/anthropic"
 import { checkRateLimit } from "@/lib/rate-limit"
 import { logger } from "@/lib/logger"
+import { describeAiError } from "@/lib/ai-errors"
 import { oneLine, wrapUntrusted } from "@/lib/prompt-safety"
 import { parseClosingReport, planChecklistChanges } from "@/lib/closing-agent"
 import { z } from "zod"
@@ -121,13 +122,21 @@ Respond with only a JSON object (no prose, no code fences) in this shape:
   ]
 }`
 
+  let message: Awaited<ReturnType<typeof anthropic.messages.create>>
   try {
-    const message = await anthropic.messages.create({
+    message = await anthropic.messages.create({
       model: "claude-sonnet-4-6",
       max_tokens: 3000,
       messages: [{ role: "user", content: prompt }],
+      stream: false,
     })
+  } catch (err) {
+    const failure = describeAiError(err)
+    logger.error("agent/analyze-matter", "AI request failed", { matterId, reason: failure.reason, error: String(err) })
+    return NextResponse.json({ error: failure.message, reason: failure.reason }, { status: failure.status })
+  }
 
+  try {
     const textBlock = message.content.find(b => b.type === "text")
     if (!textBlock || textBlock.type !== "text") {
       return NextResponse.json({ error: "No response from agent" }, { status: 502 })
@@ -170,7 +179,7 @@ Respond with only a JSON object (no prose, no code fences) in this shape:
 
     return NextResponse.json({ report, updatedItems })
   } catch (err) {
-    logger.error("agent/analyze-matter", "Analysis failed", { error: String(err) })
-    return NextResponse.json({ error: "Agent analysis failed" }, { status: 502 })
+    logger.error("agent/analyze-matter", "Saving agent results failed", { matterId, error: String(err) })
+    return NextResponse.json({ error: "The analysis finished but saving the results failed. Please try again.", reason: "save_failed" }, { status: 500 })
   }
 }

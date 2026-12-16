@@ -37,19 +37,27 @@ export default function ClosingAgentPanel({ matterId }: { matterId: string }) {
     setRunning(true)
     setError("")
     setReport(null)
-    const res = await fetch("/api/agent/analyze-matter", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ matterId }),
-    })
-    const data = await res.json()
-    if (!res.ok) {
-      setError(data.error ?? "Agent analysis failed")
-    } else {
-      setReport(data.report)
-      setUpdatedItems(data.updatedItems ?? 0)
+    try {
+      const res = await fetch("/api/agent/analyze-matter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ matterId }),
+      })
+      // A platform timeout returns an HTML error page, not JSON.
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data?.report) {
+        setError(data?.error ?? (res.status === 504
+          ? "The analysis took too long and timed out. Please try again."
+          : `Agent analysis failed (HTTP ${res.status}). Please try again.`))
+      } else {
+        setReport(data.report)
+        setUpdatedItems(data.updatedItems ?? 0)
+      }
+    } catch {
+      setError("Couldn't reach TITLEwise. Check your connection and try again.")
+    } finally {
+      setRunning(false)
     }
-    setRunning(false)
   }
 
   if (tierLoading) return null
