@@ -1,14 +1,16 @@
 ---
 version: alpha
 name: Stripi-Inspired-design-analysis
-description: An inspired interpretation of Stripi's design language — a financial-infrastructure brand built on a deep navy ink, an electric indigo primary, and a recurring atmospheric gradient mesh that occupies the upper third of nearly every marketing page. The system pairs the proprietary Sohne family at thin (300) weights with negative letter-spacing for editorial-density display headlines, and uses tabular-figure body type where money and numerics matter. Buttons are tight-radius pills, cards live on near-white surfaces, and the dashboard track flips polarity to a familiar dark-app shell.
+description: An inspired interpretation of Stripi's design language — a financial-infrastructure brand built on a deep navy ink, a clear blue primary, and a recurring atmospheric gradient mesh that occupies the upper third of nearly every marketing page. The system pairs the proprietary Sohne family at thin (300) weights with negative letter-spacing for editorial-density display headlines, and uses tabular-figure body type where money and numerics matter. Buttons are tight-radius pills, cards live on near-white surfaces, and the dashboard track flips polarity to a familiar dark-app shell.
 
 colors:
-  primary: "#533afd"
-  primary-deep: "#4434d4"
-  primary-press: "#2e2b8c"
-  primary-soft: "#665efd"
-  primary-bg-subdued-hover: "#b9b9f9"
+  primary: "#0066cc"
+  primary-deep: "#0057ad"
+  primary-press: "#004a94"
+  primary-soft: "#3b82f6"
+  primary-bg-subdued-hover: "#e3f2fd"
+  sky: "#93c5fd"
+  lavender: "#b9b9f9"
   brand-dark-900: "#1c1e54"
   ink: "#0d253d"
   ink-secondary: "#273951"
@@ -73,21 +75,21 @@ typography:
     fontSize: 18px
     fontWeight: 300
     lineHeight: 1.4
-    letterSpacing: 0
+    letterSpacing: 0px
     fontFeature: ss01
   body-lg:
     fontFamily: "sohne-var, 'SF Pro Display', system-ui, -apple-system, sans-serif"
     fontSize: 16px
     fontWeight: 300
     lineHeight: 1.4
-    letterSpacing: 0
+    letterSpacing: 0px
     fontFeature: ss01
   body-md:
     fontFamily: "sohne-var, 'SF Pro Display', system-ui, -apple-system, sans-serif"
     fontSize: 15px
     fontWeight: 300
     lineHeight: 1.4
-    letterSpacing: 0
+    letterSpacing: 0px
     fontFeature: ss01
   body-tabular:
     fontFamily: "sohne-var, 'SF Pro Display', system-ui, -apple-system, sans-serif"
@@ -101,14 +103,14 @@ typography:
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.0
-    letterSpacing: 0
+    letterSpacing: 0px
     fontFeature: ss01
   button-sm:
     fontFamily: "sohne-var, 'SF Pro Display', system-ui, -apple-system, sans-serif"
     fontSize: 14px
     fontWeight: 400
     lineHeight: 1.0
-    letterSpacing: 0
+    letterSpacing: 0px
     fontFeature: ss01
   caption:
     fontFamily: "sohne-var, 'SF Pro Display', system-ui, -apple-system, sans-serif"
@@ -122,7 +124,7 @@ typography:
     fontSize: 11px
     fontWeight: 300
     lineHeight: 1.4
-    letterSpacing: 0
+    letterSpacing: 0px
     fontFeature: ss01
   micro-cap:
     fontFamily: "sohne-var, 'SF Pro Display', system-ui, -apple-system, sans-serif"
@@ -245,35 +247,40 @@ components:
 
 ## Overview
 
-Stripi's design language opens with the gradient mesh. A wide horizontal band of pastel cream, sherbet orange, lavender, electric indigo, and ruby pink occupies the upper third of nearly every marketing page — the brand's instantly-recognizable atmospheric backdrop. Type and product UI mockups float above it on `{colors.canvas}` (white), with the gradient acting as both decoration and visual anchor. The lower portion of the page returns to white, with feature explanations on `{colors.canvas-soft}` (a barely-tinted cool off-white) and dashboard product mockups composited as faux IDE/console panels in deep navy.
+Stripi's design language opens with the gradient mesh. A wide horizontal band of pastel cream, sky blue, brand blue, lavender, and a hint of ruby occupies the upper third of nearly every marketing page — the brand's instantly-recognizable atmospheric backdrop. Type and product UI mockups float above it on `{colors.canvas}` (white), with the gradient acting as both decoration and visual anchor. The lower portion of the page returns to white, with feature explanations on `{colors.canvas-soft}` (a barely-tinted cool off-white) and dashboard product mockups composited as faux IDE/console panels in deep navy.
 
-The color system has two primary roles. **Indigo** (`{colors.primary}` — `#533afd`) is the brand's signature CTA color, used sparingly: one filled pill per band. **Deep navy** (`{colors.ink}` — `#0d253d`) is the universal body text color and the fill of dashboard mockups, the featured pricing tier, and the dark-app surfaces on the dashboard track. Ruby (`{colors.ruby}`) and magenta (`{colors.magenta}`) appear inside the gradient mesh and as accent dots in product UI mockups; they are not used as button colors.
+The color system has two primary roles. **Blue** (`{colors.primary}` — `#0066cc`) is the brand's signature CTA color, used sparingly: one filled pill per band. **Deep navy** (`{colors.ink}` — `#0d253d`) is the universal body text color and the fill of dashboard mockups, the featured pricing tier, and the dark-app surfaces on the dashboard track. Ruby (`{colors.ruby}`) and magenta (`{colors.magenta}`) appear inside the gradient mesh and as accent dots in product UI mockups; they are not used as button colors.
 
 Typography is built around **Sohne** at weight 300 with negative letter-spacing — the brand's editorial-density display signature. Display sizes (32–56px) use -1.4px to -0.64px tracking; body sizes use 0; tabular caption sizes (where money and numerics matter) use the OpenType `tnum` feature plus a tightening -0.36 to -0.42px tracking. The `ss01` stylistic set is enabled across all roles.
 
 **Key Characteristics:**
-- Gradient-mesh backdrop on every marketing hero — cream/orange/lavender/indigo/ruby horizontally washed across the upper third of the page.
-- Single-indigo CTA hierarchy: filled `{colors.primary}` pill is the only filled button on marketing surfaces.
+- Gradient-mesh backdrop on every marketing hero — cream/sky/blue/lavender/ruby horizontally washed across the upper third of the page.
+- Single-blue CTA hierarchy: filled `{colors.primary}` pill is the only filled button on marketing surfaces.
 - Sohne thin (weight 300) display tier with negative tracking from -1.4px to -0.2px depending on size.
 - Tabular-figure body type (`tnum`) for any cell containing money or numerics — the brand's quiet financial-data signal.
 - Dark-app dashboard track: deep navy product UI mockups sit composited above the white canvas, frequently with rendered code or dashboard tables inside.
 - Pill-shaped buttons (`{rounded.pill}` 9999px) with tight `8px 16px` padding — short, decisive, transactional.
 - Cream-band feature cards (`{colors.canvas-cream}`) introduce a warm interlude between blue/white sections without breaking the brand's chromatic logic.
+- Short, ease-out motion: UI transitions under 300ms; the hero mesh is the only ambient loop (see Motion & Micro-interaction).
 
 ## Colors
 
 > **Source pages:** home (`/`), `/payments`, `/pricing`, `dashboard.stripe.com/register/payments`.
 
 ### Brand & Accent
-- **Indigo** (`{colors.primary}` — `#533afd`): The brand's signature CTA color. Filled-pill button, link emphasis, gradient anchor.
-- **Indigo Deep** (`{colors.primary-deep}` — `#4434d4`): A deeper indigo used in gradient mid-stops and as the press-state warmer alternative.
-- **Indigo Press** (`{colors.primary-press}` — `#2e2b8c`): Pressed-state lift of the primary.
-- **Indigo Soft** (`{colors.primary-soft}` — `#665efd`): A lighter indigo used in product-UI accents and chart highlights.
-- **Indigo Subdued** (`{colors.primary-bg-subdued-hover}` — `#b9b9f9`): Pale indigo fill used as soft tag background.
+- **Blue** (`{colors.primary}` — `#0066cc`): The brand's signature CTA color. Filled-pill button, link emphasis, gradient anchor. In dark mode the primary lifts to `{colors.primary-soft}` (`#3b82f6`) so it keeps contrast on `#0f1219`.
+- **Blue Deep** (`{colors.primary-deep}` — `#0057ad`): Hover state and gradient mid-stop.
+- **Blue Press** (`{colors.primary-press}` — `#004a94`): Pressed state of the primary.
+- **Blue Soft** (`{colors.primary-soft}` — `#3b82f6`): Dark-mode primary, chart highlights, and product-UI accents.
+- **Blue Subdued** (`{colors.primary-bg-subdued-hover}` — `#e3f2fd`): Pale blue fill used as soft tag background.
+- **Sky** (`{colors.sky}` — `#93c5fd`): Gradient-mesh stop and the back sheet of the logo mark.
+- **Lavender** (`{colors.lavender}` — `#b9b9f9`): Gradient-mesh stop only.
 - **Brand Dark 900** (`{colors.brand-dark-900}` — `#1c1e54`): The deep navy used on the featured pricing tier and dashboard chrome.
-- **Ruby** (`{colors.ruby}` — `#ea2261`): Gradient accent and chart highlight; never a button.
-- **Magenta** (`{colors.magenta}` — `#f96bee`): Brighter pink stop in gradient meshes.
-- **Lemon** (`{colors.lemon}` — `#9b6829`): Warm sherbet stop in gradient backdrops.
+- **Ruby** (`{colors.ruby}` — `#ea2261`): Gradient accent, chart highlight, and destructive state; never a primary button.
+- **Magenta** (`{colors.magenta}` — `#f96bee`): Reserved accent; not used in the hero mesh.
+- **Lemon** (`{colors.lemon}` — `#9b6829`): Warm accent for illustrations.
+
+> **History:** an earlier draft of this file used an indigo primary (`#533afd`). The shipped product uses blue `#0066cc`, and in December 2026 blue was confirmed as the primary. A few legacy diagrams on `/resources/ai-native-closing` and the resources PDF still use the old indigo.
 
 ### Surface
 - **Canvas** (`{colors.canvas}` — `#ffffff`): Default page background.
@@ -287,7 +294,7 @@ Typography is built around **Sohne** at weight 300 with negative letter-spacing 
 - **Ink Secondary** (`{colors.ink-secondary}` — `#273951`): Secondary text on white.
 - **Ink Mute** (`{colors.ink-mute}` — `#64748d`): Helper text, captions, table labels.
 - **Ink Mute 2** (`{colors.ink-mute-2}` — `#61718a`): Near-equivalent to ink-mute used in nav.
-- **On Primary** (`{colors.on-primary}` — `#ffffff`): Text on indigo / dark-navy surfaces.
+- **On Primary** (`{colors.on-primary}` — `#ffffff`): Text on blue / dark-navy surfaces.
 
 ### Semantic
 The brand does not use a separate semantic color palette in the marketing system — error / success states live in dashboard-product UI specifically.
@@ -355,7 +362,7 @@ The gradient mesh occupies the upper third of the page; the white canvas below i
 | 3 | Gradient mesh backdrop | The brand's primary depth medium — atmospheric color rather than literal shadow |
 
 ### Decorative Depth
-The gradient mesh IS the depth system. Implemented as a layered SVG or large background image rather than CSS gradients (the actual mesh has organic blob shapes that aren't CSS-renderable). The mesh provides the brand's signature lift; literal shadows are reserved for product-UI mockups and stay subtle.
+The gradient mesh IS the depth system. It is implemented as a static SVG with an optional lazy-loaded canvas animation; see the Gradient Mesh Backdrop signature component. The mesh provides the brand's signature lift; literal shadows are reserved for product-UI mockups and stay subtle.
 
 ## Shapes
 
@@ -373,6 +380,29 @@ The gradient mesh IS the depth system. Implemented as a layered SVG or large bac
 ### Photography Geometry
 The brand uses **product UI mockups** more than photography. Dashboard composites render as faux IDE/terminal/dashboard chrome inside `{rounded.lg}` 12px containers with a subtle `box-shadow`. Real photography appears in customer logo strips and the rare case-study card; treated as inset 4:3 with no shadow.
 
+## Motion & Micro-interaction
+
+Motion explains state changes; it is never decoration on product surfaces. The rules below follow Emil Kowalski's guidance for interface animation.
+
+### Tokens (in `app/globals.css`)
+| Token | Value | Use |
+|---|---|---|
+| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Default for anything entering, expanding, or responding to the pointer |
+| `--ease-in-out` | `cubic-bezier(0.77, 0, 0.175, 1)` | Elements moving between two on-screen positions |
+| `--duration-fast` | 150ms | Hover feedback, tooltips, small fades |
+| `--duration-base` | 200ms | Popovers, dropdowns, card lift |
+| `--duration-slow` | 280ms | Drawers, accordions, larger reveals |
+
+### Rules
+- **Under 300ms.** UI transitions stay at or below `--duration-slow`. Slower feels sluggish on a tool people use all day.
+- **Ease out.** Use `--ease-out` for enter and hover. Never use the browser default `ease` or `linear` on UI motion.
+- **Animate `transform` and `opacity` only** where possible. Height reveals use `max-height` or `grid-template-rows` and stay under 280ms.
+- **No animation on keyboard-driven actions** (command palettes, shortcuts, list navigation). Repeated actions should feel instant.
+- **Reduced motion is always honored.** `MotionProvider` wraps the app in framer-motion's `MotionConfig reducedMotion="user"`, and a global `prefers-reduced-motion` rule in `globals.css` collapses CSS transitions and animations. New motion code needs no extra work to comply, but must still read correctly with motion off.
+- **Toasts use Sonner** (`toast()` from `sonner`; the outlet is `AppToaster` in the root layout). Do not use `alert()` for feedback. **Mobile sheets use Vaul** when one is needed; do not hand-roll drawer gestures.
+
+### Ambient motion (marketing only)
+The hero gradient mesh is the only looping animation allowed, and only on marketing heroes. It is exempt from the 300ms rule but must be slow (24–35s drift periods), low contrast, and paused when off screen or when the tab is hidden. It never runs on dashboard surfaces.
 ## Components
 
 ### Buttons
@@ -399,7 +429,7 @@ The brand uses **product UI mockups** more than photography. Dashboard composite
 - Background `{colors.brand-dark-900}`, text `{colors.on-primary}`, otherwise identical structure to `card-pricing`. The deep-navy fill is the brand's distinctive featured-tier choice.
 
 **`card-cream-band`** — warm interlude card.
-- Background `{colors.canvas-cream}`, text `{colors.ink}`, padding `{spacing.xxl}`, rounded `{rounded.lg}`. Used to break up the indigo / white rhythm with warmth.
+- Background `{colors.canvas-cream}`, text `{colors.ink}`, padding `{spacing.xxl}`, rounded `{rounded.lg}`. Used to break up the blue / white rhythm with warmth.
 
 **`card-dashboard-mockup`** — composited dashboard / product UI screenshot.
 - Background `{colors.canvas}`, type `{typography.body-tabular}` (with `tnum`), padding `{spacing.xl}` 24px, rounded `{rounded.lg}` 12px, Level 2 shadow. Often contains nested mini-mockups: code preview + dashboard table + chart card.
@@ -417,12 +447,15 @@ The brand uses **product UI mockups** more than photography. Dashboard composite
 
 ### Pills, Tags, and Chips
 
-**`pill-tag-soft`** — subdued indigo tag.
+**`pill-tag-soft`** — subdued blue tag.
 - Background `{colors.primary-bg-subdued-hover}`, text `{colors.primary-deep}`, type `{typography.micro-cap}`, padding `4px 8px`, rounded `{rounded.pill}`.
 
 ### Signature Components
 
-**Gradient Mesh Backdrop** — pastel cream → sherbet orange → lavender → indigo → ruby pink stops blurred horizontally across the upper third of the page. Implemented as SVG or a large background image — not a flat CSS gradient (the real mesh has organic blob shapes).
+**Gradient Mesh Backdrop** — cream → sky → blue → lavender → ruby stops washed horizontally across the upper third of the hero (`components/landing/HeroMesh.tsx`). It ships as two layers:
+- A **static SVG** of radial-gradient blobs, rendered on the server. This is the whole effect for visitors with reduced motion, and the first paint for everyone else.
+- A **canvas animation** (`HeroMeshCanvas`), loaded lazily on the client with `next/dynamic` and `ssr: false`. It draws the same blobs at quarter resolution and 30fps, drifting slowly. Its first frame matches the static layout, so it replaces the SVG with no visible jump; the two are never shown stacked. It pauses when off screen or when the tab is hidden.
+The blob layout lives in `hero-mesh-blobs.ts`, with separate light and dark palettes. The effect is our own code, written in the spirit of Canvas UI's background effects. Do not paste Canvas UI source in: its MIT + Commons Clause license needs review by counsel first.
 
 **Composited Dashboard Mockup** — multi-layer faux-product-UI compositions: an IDE panel on the left, a dashboard table center, a chart card on the right, all rendered at small scale inside `{rounded.lg}` containers with subtle Level 2 shadows. The composite is the brand's most-photographed feature.
 
@@ -437,7 +470,7 @@ The brand uses **product UI mockups** more than photography. Dashboard composite
 ## Do's and Don'ts
 
 ### Do
-- Reserve `{colors.primary}` for filled CTAs and inline link emphasis — it should appear sparingly, one filled button per band.
+- Reserve `{colors.primary}` (blue) for filled CTAs and inline link emphasis — it should appear sparingly, one filled button per band.
 - Apply the gradient mesh to every marketing hero; bare-canvas heroes feel off-brand.
 - Render display tiers at weight 300 with negative letter-spacing — the thin tracking is the typographic signature.
 - Use `font-feature-settings: "tnum"` on every money / numeric cell.
@@ -446,8 +479,9 @@ The brand uses **product UI mockups** more than photography. Dashboard composite
 
 ### Don't
 - Don't bump display weight above 300 — at 400 the brand's editorial air collapses.
-- Don't add new accent colors outside the documented gradient stops (cream / orange / lavender / indigo / ruby / magenta).
-- Don't use the indigo `{colors.primary}` as a body-text color — it's a CTA and link color, not a type color at body size.
+- Don't add new accent colors outside the documented gradient stops (cream / sky / blue / lavender / ruby).
+- Don't animate dashboard surfaces with looping or decorative motion, and don't exceed 300ms on UI transitions.
+- Don't use the blue `{colors.primary}` as a body-text color — it's a CTA and link color, not a type color at body size.
 - Don't shrink button padding below `8px 16px` — the tight pill is part of the brand's transactional feel.
 - Don't render money cells without `tnum` — it breaks the quiet financial-data signature.
 - Don't replace the pill shape with rounded-rectangles for buttons.

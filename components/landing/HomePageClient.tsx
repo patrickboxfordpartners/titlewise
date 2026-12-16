@@ -6,6 +6,7 @@ import FAQSection from "@/components/landing/FAQSection"
 import StickyMobileCTA from "@/components/landing/StickyMobileCTA"
 import ThemeToggle from "@/components/ThemeToggle"
 import HomepageDemo from "@/components/landing/HomepageDemo"
+import HeroMesh from "@/components/landing/HeroMesh"
 import { useThemeColors } from "@/lib/useThemeColors"
 
 /** Render the marketing homepage with its navigation and interactive sections. */
@@ -138,17 +139,8 @@ export default function HomePageClient() {
 
       {/* Hero */}
       <section style={{ position: "relative", overflow: "hidden" }}>
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, zIndex: 0, overflow: "hidden" }}>
-          <video autoPlay loop muted playsInline style={{ width: "100%", height: "100%", objectFit: "cover", opacity: c.isDark ? 0.04 : 0.09 }}>
-            <source src="https://videos.pexels.com/video-files/3129671/3129671-hd_1920_1080_30fps.mp4" type="video/mp4" />
-          </video>
-        </div>
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "100%", zIndex: 0, overflow: "hidden" }}>
-          {c.isDark ? (
-            <div style={{ position: "absolute", top: "-10%", left: "-5%", right: "-5%", height: "70%", background: "radial-gradient(ellipse 80% 50% at 20% 40%, rgba(59,130,246,0.15) 0%, transparent 50%), radial-gradient(ellipse 60% 40% at 55% 35%, rgba(59,130,246,0.08) 0%, transparent 50%)", filter: "blur(60px)", opacity: 0.6 }} />
-          ) : (
-            <div style={{ position: "absolute", top: "-10%", left: "-5%", right: "-5%", height: "70%", background: "radial-gradient(ellipse 80% 50% at 20% 40%, #bfdbfe 0%, transparent 50%), radial-gradient(ellipse 60% 40% at 40% 30%, #60a5fa 0%, transparent 50%), radial-gradient(ellipse 50% 50% at 55% 35%, #93c5fd 0%, transparent 50%), radial-gradient(ellipse 60% 50% at 70% 30%, #0066cc 0%, transparent 50%), radial-gradient(ellipse 40% 40% at 85% 40%, #1e40af 0%, transparent 50%)", filter: "blur(60px)", opacity: 0.25 }} />
-          )}
+          <HeroMesh isDark={c.isDark} />
           <div style={{ position: "absolute", inset: 0, background: c.isDark ? `linear-gradient(to bottom, rgba(15,18,25,0) 0%, rgba(15,18,25,0.6) 50%, ${c.bg} 100%)` : "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,1) 100%)" }} />
         </div>
         <div className="tw-hero-wrapper" style={{ maxWidth: 1200, margin: "0 auto", padding: "140px 32px 112px", position: "relative", zIndex: 1, textAlign: "center" }}>
@@ -188,7 +180,7 @@ export default function HomePageClient() {
               <p style={{ fontSize: "13px", fontWeight: 400, color: c.primary, marginBottom: 12, letterSpacing: "-0.39px" }}>{item.label}</p>
               <p style={{ fontSize: "15px", fontWeight: 300, color: c.muted, lineHeight: 1.55 }}>{item.body}</p>
               {hoveredStat === idx && (
-                <div style={{ marginTop: 12, padding: "10px 12px", borderRadius: 8, background: c.isDark ? "rgba(59,130,246,0.08)" : "#eff6ff", border: `1px solid ${c.isDark ? "rgba(59,130,246,0.2)" : "#bfdbfe"}`, animation: "tw-fade-in 0.15s ease" }}>
+                <div style={{ marginTop: 12, padding: "10px 12px", borderRadius: 8, background: c.isDark ? "rgba(59,130,246,0.08)" : "#eff6ff", border: `1px solid ${c.isDark ? "rgba(59,130,246,0.2)" : "#bfdbfe"}`, animation: "tw-fade-in 150ms var(--ease-out)" }}>
                   <p style={{ fontSize: "11px", fontWeight: 400, color: c.primary, margin: 0, lineHeight: 1.5 }}>{item.source}</p>
                 </div>
               )}
@@ -209,14 +201,14 @@ export default function HomePageClient() {
             ].map((item) => (
               <div
                 key={item.n}
-                style={{ cursor: "default", transition: "transform 0.15s" }}
+                style={{ cursor: "default" }}
                 onMouseEnter={() => setHoveredStep(item.n)}
                 onMouseLeave={() => setHoveredStep(null)}
               >
                 <p style={{ fontSize: "11px", fontWeight: 300, color: c.muted, marginBottom: 16 }}>{item.n}</p>
                 <h3 style={{ fontSize: "20px", fontWeight: 300, color: c.ink, marginBottom: 12, lineHeight: 1.4, letterSpacing: "-0.2px" }}>{item.title}</h3>
                 <p style={{ fontSize: "15px", fontWeight: 300, color: c.muted, lineHeight: 1.55 }}>{item.body}</p>
-                <div style={{ maxHeight: hoveredStep === item.n ? 80 : 0, overflow: "hidden", transition: "max-height 0.25s ease, opacity 0.2s ease", opacity: hoveredStep === item.n ? 1 : 0 }}>
+                <div style={{ maxHeight: hoveredStep === item.n ? 80 : 0, overflow: "hidden", transition: "max-height 250ms var(--ease-out), opacity 200ms var(--ease-out)", opacity: hoveredStep === item.n ? 1 : 0 }}>
                   <p style={{ fontSize: "13px", fontWeight: 300, color: c.primary, lineHeight: 1.55, marginTop: 12, paddingTop: 12, borderTop: `1px solid ${c.isDark ? "rgba(59,130,246,0.15)" : "#bfdbfe"}` }}>{item.detail}</p>
                 </div>
               </div>
@@ -256,7 +248,7 @@ export default function HomePageClient() {
               >
                 <p style={{ fontSize: "15px", fontWeight: 400, color: c.ink, marginBottom: 4 }}>{title}</p>
                 <p style={{ fontSize: "13px", fontWeight: 300, color: c.muted, letterSpacing: "-0.39px" }}>{sub}</p>
-                <div style={{ maxHeight: hoveredFeature === title ? 100 : 0, overflow: "hidden", transition: "max-height 0.25s ease, opacity 0.2s ease", opacity: hoveredFeature === title ? 1 : 0 }}>
+                <div style={{ maxHeight: hoveredFeature === title ? 100 : 0, overflow: "hidden", transition: "max-height 250ms var(--ease-out), opacity 200ms var(--ease-out)", opacity: hoveredFeature === title ? 1 : 0 }}>
                   <p style={{ fontSize: "13px", fontWeight: 300, color: c.isDark ? "rgba(237,238,240,0.6)" : "#475569", lineHeight: 1.55, marginTop: 8 }}>{detail}</p>
                 </div>
               </div>
@@ -295,11 +287,11 @@ export default function HomePageClient() {
                 <div
                   key={plan.name}
                   onClick={() => setExpandedPlan(isExpanded ? null : plan.name)}
-                  style={{ backgroundColor: plan.featured ? c.sectionDark : c.cardBg, border: `1px solid ${plan.featured ? c.sectionDark : c.cardBorder}`, borderRadius: 12, padding: "28px 24px", cursor: "pointer", transition: "box-shadow 0.2s, transform 0.15s", transform: isExpanded ? "translateY(-2px)" : "none", boxShadow: isExpanded ? (c.isDark ? "0 12px 32px rgba(0,0,0,0.4)" : "0 12px 32px rgba(0,55,112,0.12)") : "none" }}
+                  style={{ backgroundColor: plan.featured ? c.sectionDark : c.cardBg, border: `1px solid ${plan.featured ? c.sectionDark : c.cardBorder}`, borderRadius: 12, padding: "28px 24px", cursor: "pointer", transition: "box-shadow 200ms var(--ease-out), transform 150ms var(--ease-out)", transform: isExpanded ? "translateY(-2px)" : "none", boxShadow: isExpanded ? (c.isDark ? "0 12px 32px rgba(0,0,0,0.4)" : "0 12px 32px rgba(0,55,112,0.12)") : "none" }}
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                     <p style={{ fontSize: "13px", fontWeight: 400, color: mutedFg, marginBottom: 10, letterSpacing: "-0.39px" }}>{plan.name}</p>
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ opacity: 0.4, transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s", marginTop: 2 }}>
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" style={{ opacity: 0.4, transform: isExpanded ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 200ms var(--ease-out)", marginTop: 2 }}>
                       <path d="M2 4l4 4 4-4" stroke={fg} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </div>
@@ -307,7 +299,7 @@ export default function HomePageClient() {
                     {plan.price}<span style={{ fontSize: "0.875rem", fontWeight: 300, color: mutedFg }}>/mo</span>
                   </p>
                   <p style={{ fontSize: "13px", fontWeight: 300, color: mutedFg, lineHeight: 1.5, letterSpacing: "-0.39px" }} dangerouslySetInnerHTML={{ __html: plan.note }} />
-                  <div style={{ maxHeight: isExpanded ? 200 : 0, overflow: "hidden", transition: "max-height 0.3s ease" }}>
+                  <div style={{ maxHeight: isExpanded ? 200 : 0, overflow: "hidden", transition: "max-height 250ms var(--ease-out)" }}>
                     <ul style={{ listStyle: "none", margin: 0, padding: 0, marginTop: 16, borderTop: `1px solid ${plan.featured ? "rgba(255,255,255,0.1)" : c.hairline}`, paddingTop: 16, display: "flex", flexDirection: "column", gap: 8 }}>
                       {plan.features.map((f) => (
                         <li key={f} style={{ display: "flex", alignItems: "center", gap: 8 }}>
