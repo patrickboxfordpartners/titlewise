@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
     switch (event.type) {
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session
-        const userId = session.metadata?.userId
+        const userId = session.metadata?.userId ?? session.client_reference_id ?? session.metadata?.clerkId
         const plan = session.metadata?.plan
         if (!userId || !session.subscription || !session.customer) break
 
@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
 
       case "customer.subscription.updated": {
         const subscription = event.data.object as Stripe.Subscription
-        const userId = subscription.metadata?.userId
+        const userId = subscription.metadata?.userId ?? subscription.metadata?.clerkId
         if (!userId) break
 
         const planFromMetadata = subscription.metadata?.plan ?? null
@@ -120,7 +120,7 @@ export async function POST(req: NextRequest) {
 
       case "customer.subscription.trial_will_end": {
         const subscription = event.data.object as Stripe.Subscription
-        const userId = subscription.metadata?.userId
+        const userId = subscription.metadata?.userId ?? subscription.metadata?.clerkId
         if (!userId) break
 
         // Non-fatal: send reminder email via existing drip system
@@ -146,7 +146,7 @@ export async function POST(req: NextRequest) {
 
       case "customer.subscription.deleted": {
         const subscription = event.data.object as Stripe.Subscription
-        const userId = subscription.metadata?.userId
+        const userId = subscription.metadata?.userId ?? subscription.metadata?.clerkId
         if (!userId) break
 
         await db.update(users)

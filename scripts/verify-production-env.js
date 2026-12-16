@@ -114,10 +114,12 @@ checkTestKey('STRIPE_SECRET_KEY', /^sk_test_/);
 checkRequired('STRIPE_WEBHOOK_SECRET', /^whsec_/);
 checkRequired('STRIPE_SOLO_PRICE_ID', /^price_/);
 checkRequired('STRIPE_SMALL_FIRM_PRICE_ID', /^price_/);
-checkRequired('STRIPE_TEAM_PRICE_ID', /^price_/);
-checkOptional('STRIPE_SOLO_ANNUAL_PRICE_ID', /^price_/);
-checkOptional('STRIPE_SMALL_FIRM_ANNUAL_PRICE_ID', /^price_/);
-checkOptional('STRIPE_TEAM_ANNUAL_PRICE_ID', /^price_/);
+checkRequired('STRIPE_PRO_PRICE_ID', /^price_/);
+checkRequired('STRIPE_ENTERPRISE_PRICE_ID', /^price_/);
+checkRequired('STRIPE_SOLO_ANNUAL_PRICE_ID', /^price_/);
+checkRequired('STRIPE_SMALL_FIRM_ANNUAL_PRICE_ID', /^price_/);
+checkRequired('STRIPE_PRO_ANNUAL_PRICE_ID', /^price_/);
+checkRequired('STRIPE_ENTERPRISE_ANNUAL_PRICE_ID', /^price_/);
 
 // Database
 console.log(`\n${BLUE}━━━ Database ━━━${RESET}\n`);

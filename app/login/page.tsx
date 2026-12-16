@@ -1,19 +1,22 @@
 "use client"
 
-import { useState } from "react"
+import { useState, Suspense } from "react"
+import { billingReturnPath, checkoutIntent } from "@/lib/checkout-flow"
 import { signIn } from "next-auth/react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { useUnsplashPhoto } from "@/hooks/useUnsplashPhoto"
 
 /** Render the credentials login form and handle authentication feedback. */
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
   const photo = useUnsplashPhoto()
+  const signupHref = billingReturnPath(searchParams.toString(), "/signup")
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -30,8 +33,12 @@ export default function LoginPage() {
       if (result?.error) {
         setError("Invalid email or password")
       } else {
-        router.push("/dashboard")
-        router.refresh()
+        if (checkoutIntent(window.location.search)) {
+          window.location.assign(billingReturnPath(window.location.search) + "&resume=1")
+        } else {
+          router.push("/dashboard")
+          router.refresh()
+        }
       }
     } catch (err) {
       setError("Something went wrong")
@@ -104,7 +111,7 @@ export default function LoginPage() {
 
           <p className="text-sm text-gray-500 text-center">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="text-gray-900 font-medium hover:underline">
+            <Link href={signupHref} className="text-gray-900 font-medium hover:underline">
               Sign up
             </Link>
           </p>
@@ -142,4 +149,8 @@ export default function LoginPage() {
       </div>
     </div>
   )
+}
+
+export default function LoginPage() {
+  return <Suspense fallback={null}><LoginContent /></Suspense>
 }

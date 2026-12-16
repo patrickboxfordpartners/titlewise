@@ -142,10 +142,10 @@ async function main() {
     // Create annual price
     const annualPrice = await stripe.prices.create({
       product: stripeProduct.id,
-      unit_amount: product.annualPrice,
+      unit_amount: product.annualPrice * 12,
       currency: 'usd',
       recurring: {
-        interval: 'month',
+        interval: 'year',
       },
       metadata: {
         plan_key: product.key,
