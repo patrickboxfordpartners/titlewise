@@ -26,7 +26,7 @@ export default function ClosingAgentPanel({ matterId }: { matterId: string }) {
   useEffect(() => {
     fetch("/api/settings")
       .then(r => r.json())
-      .then(d => setTier(d.subscriptionTier ?? null))
+      .then(d => setTier(d.user?.subscriptionTier ?? null))
       .finally(() => setTierLoading(false))
   }, [])
 
