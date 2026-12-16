@@ -78,6 +78,16 @@ function PricingContent() {
     }
   }, [])
 
+  useEffect(() => {
+    // Returning from Stripe with the back button restores this page from the back/forward
+    // cache with "Redirecting..." still set, which leaves every button and the toggle disabled.
+    function onPageShow(e: PageTransitionEvent) {
+      if (e.persisted) setLoadingPlan(null)
+    }
+    window.addEventListener("pageshow", onPageShow)
+    return () => window.removeEventListener("pageshow", onPageShow)
+  }, [])
+
   // Signed-in users go straight to Stripe Checkout; visitors without an account sign up first and carry the plan along.
   async function startCheckout(plan: string) {
     setCheckoutError("")
