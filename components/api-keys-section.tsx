@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import { Loader2, Key, Copy, Check, Eye, EyeOff, Trash2, Plus, AlertCircle } from "lucide-react"
+import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 
 type ApiKey = {
@@ -58,7 +59,7 @@ export function ApiKeysSection() {
     const data = await res.json()
 
     if (data.error) {
-      alert(data.error)
+      toast.error(data.error)
       setGenerating(false)
       return
     }

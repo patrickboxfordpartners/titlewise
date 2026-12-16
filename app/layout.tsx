@@ -4,6 +4,8 @@ import { SessionProvider } from "next-auth/react"
 import { PHProvider } from "@/components/posthog-provider"
 import { CookieBanner } from "@/components/CookieBanner"
 import { WebMCP } from "@/components/WebMCP"
+import { MotionProvider } from "@/components/motion-provider"
+import { AppToaster } from "@/components/app-toaster"
 import "./globals.css"
 
 export const metadata: Metadata = {
@@ -73,8 +75,11 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         <SessionProvider>
-          <PHProvider>{children}</PHProvider>
+          <MotionProvider>
+            <PHProvider>{children}</PHProvider>
+          </MotionProvider>
           <CookieBanner />
+          <AppToaster />
           {process.env.NEXT_PUBLIC_CF_BEACON_TOKEN ? (
             <Script
               defer

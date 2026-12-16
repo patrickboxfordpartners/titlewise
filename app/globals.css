@@ -69,6 +69,13 @@
   --color-sidebar-active: #f0f9ff;
   --color-sidebar-hover: #f8fafc;
   --color-canvas: #ffffff;
+
+  /* Motion (DESIGN.md "Motion & Micro-interaction"): UI transitions stay under 300ms and ease out. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 280ms;
 }
 
 .dark {
@@ -380,5 +387,16 @@ code, pre, .font-mono {
 
   a[href]::after {
     content: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
