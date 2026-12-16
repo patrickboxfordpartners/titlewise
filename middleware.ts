@@ -112,6 +112,9 @@ export default auth((req) => {
 
   // Require authentication for protected routes
   if (!req.auth) {
+    if (pathname === "/api/stripe/checkout") {
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+    }
     const url = req.nextUrl.clone()
     url.pathname = "/login"
     url.searchParams.set("from", pathname)

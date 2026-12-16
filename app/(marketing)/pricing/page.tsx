@@ -1,9 +1,10 @@
 "use client"
 
-import Link from "next/link"
 import { Check } from "lucide-react"
 import { PLANS } from "@/lib/plans"
-import { useState } from "react"
+import { useState, useEffect, useRef, Suspense } from "react"
+import { useSearchParams } from "next/navigation"
+import { billingAmount, billingReturnPath, checkoutDestination, checkoutIntent } from "@/lib/checkout-flow"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
@@ -53,34 +54,39 @@ const planDetails = {
 }
 
 /** Render subscription plans, billing options, and pricing FAQs. */
-export default function PricingPage() {
-  const [annual, setAnnual] = useState(false)
-  const [loadingPlan, setLoadingPlan] = useState<string | null>(null)
+function PricingContent() {
+  const searchParams = useSearchParams()
+  const initialIntent = checkoutIntent(searchParams.toString())
+  const [annual, setAnnual] = useState(initialIntent?.annual ?? false)
+  const [loadingPlan, setLoadingPlan] = useState<string | null>(
+    searchParams.get("resume") === "1" ? initialIntent?.plan ?? null : null
+  )
   const [checkoutError, setCheckoutError] = useState("")
+  const resumed = useRef(false)
+
+  useEffect(() => {
+    const intent = checkoutIntent(window.location.search)
+    if (intent && new URLSearchParams(window.location.search).get("resume") === "1" && !resumed.current) {
+      resumed.current = true
+      window.history.replaceState(null, "", billingReturnPath(window.location.search))
+      checkoutDestination(intent.plan, intent.annual)
+        .then(url => window.location.assign(url))
+        .catch(err => {
+          setCheckoutError(err instanceof Error ? err.message : "Could not start checkout.")
+          setLoadingPlan(null)
+        })
+    }
+  }, [])
 
   // Signed-in users go straight to Stripe Checkout; visitors without an account sign up first and carry the plan along.
   async function startCheckout(plan: string) {
     setCheckoutError("")
     setLoadingPlan(plan)
     try {
-      const res = await fetch("/api/stripe/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan, annual }),
-      })
-      // Middleware answers an unauthenticated API call with a redirect to /login (fetch follows it), not a 401.
-      if (res.status === 401 || res.redirected) {
-        window.location.assign(`/signup?plan=${plan}&annual=${annual}`)
-        return
-      }
-      const data = await res.json().catch(() => ({}))
-      if (res.ok && data.url) {
-        window.location.assign(data.url)
-        return
-      }
-      setCheckoutError(data.error || "Could not start checkout. Please try again or email hello@titlewise.app.")
-    } catch {
-      setCheckoutError("Could not start checkout. Please try again or email hello@titlewise.app.")
+      window.location.assign(await checkoutDestination(plan, annual))
+      return
+    } catch (err) {
+      setCheckoutError(err instanceof Error ? err.message : "Could not start checkout. Please try again.")
     }
     setLoadingPlan(null)
   }
@@ -117,6 +123,9 @@ export default function PricingPage() {
           <button
             className={`relative h-7 w-12 rounded-full transition-colors duration-200 ${annual ? "bg-primary" : "bg-border"}`}
             onClick={() => setAnnual(!annual)}
+            disabled={loadingPlan !== null}
+            role="switch"
+            aria-checked={annual}
             aria-label="Toggle annual billing"
           >
             <motion.div
@@ -136,7 +145,8 @@ export default function PricingPage() {
           {entries.map(([key, plan], i) => {
             const details = planDetails[key]
             const isPopular = key === "pro"
-            const displayPrice = annual ? Math.round(plan.price * 0.8) : plan.price
+            const total = billingAmount(key, annual) / 100
+            const displayPrice = annual ? total / 12 : total
             return (
               <motion.div
                 key={key}
@@ -167,7 +177,7 @@ export default function PricingPage() {
                       exit={{ opacity: 0, y: 8 }}
                       transition={{ duration: 0.2 }}
                     >
-                      {displayPrice}
+                      {displayPrice.toLocaleString("en-US", { maximumFractionDigits: 2 })}
                     </motion.span>
                   </AnimatePresence>
                   <span className="text-sm" style={{ fontFeatureSettings: '"tnum"' }}>/month</span>
@@ -180,7 +190,7 @@ export default function PricingPage() {
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.25 }}
                   >
-                    Save ${(plan.price - displayPrice) * 12}/yr
+                    ${total.toLocaleString("en-US", { minimumFractionDigits: 2 })} billed annually
                   </motion.div>
                 )}
 
@@ -294,4 +304,8 @@ export default function PricingPage() {
       <LandingFooter />
     </div>
   )
+}
+
+export default function PricingPage() {
+  return <Suspense fallback={<div className="min-h-screen bg-background" />}><PricingContent /></Suspense>
 }

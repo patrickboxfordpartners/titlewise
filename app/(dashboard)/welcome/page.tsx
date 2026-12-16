@@ -55,17 +55,33 @@ const TOOLS = [
 function WelcomeContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const subscribed = searchParams.get("subscribed") === "true"
+  const checkoutReturned = searchParams.get("subscribed") === "true"
+  const [subscribed, setSubscribed] = useState(false)
   const [completing, setCompleting] = useState(false)
   const [userName, setUserName] = useState<string | null>(null)
   const [hoveredTool, setHoveredTool] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch("/api/settings")
-      .then((r) => r.json())
-      .then((d) => setUserName(d.user?.name || null))
-      .catch(() => {})
-  }, [])
+    let stopped = false
+    let timer: ReturnType<typeof setTimeout>
+    let attempts = 0
+    async function check() {
+      try {
+        const r = await fetch("/api/settings")
+        if (!r.ok) throw new Error("Settings unavailable")
+        const d = await r.json()
+        if (stopped) return
+        setUserName(d.user?.name || null)
+        const active = d.user?.subscriptionStatus === "active"
+        setSubscribed(active)
+        if (!active && checkoutReturned && ++attempts < 20) timer = setTimeout(check, 1500)
+      } catch {
+        if (!stopped && checkoutReturned && ++attempts < 20) timer = setTimeout(check, 1500)
+      }
+    }
+    void check()
+    return () => { stopped = true; clearTimeout(timer) }
+  }, [checkoutReturned])
 
   async function handleComplete() {
     setCompleting(true)
@@ -115,7 +131,7 @@ function WelcomeContent() {
             Welcome to TITLEwise{userName ? `, ${userName.split(" ")[0]}` : ""}
           </h1>
           <p className="text-muted-foreground text-lg font-light">
-            {subscribed ? "Your subscription is active. Let's get started." : "Your AI-powered workspace for real estate closings"}
+            {subscribed ? "Your subscription is active. Let's get started." : checkoutReturned ? "We're confirming your subscription. If this takes longer than a minute, check Billing in Settings or contact hello@titlewise.app." : "Your AI-powered workspace for real estate closings"}
           </p>
         </div>
 

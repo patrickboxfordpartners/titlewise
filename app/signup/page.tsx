@@ -1,13 +1,15 @@
 "use client"
 
-import { useState } from "react"
+import { useState, Suspense } from "react"
+import { billingReturnPath, checkoutIntent } from "@/lib/checkout-flow"
 import { signIn } from "next-auth/react"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { useUnsplashPhoto } from "@/hooks/useUnsplashPhoto"
 
-export default function SignupPage() {
+function SignupContent() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [name, setName] = useState("")
@@ -15,6 +17,7 @@ export default function SignupPage() {
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
   const photo = useUnsplashPhoto()
+  const loginHref = billingReturnPath(searchParams.toString(), "/login")
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -44,25 +47,10 @@ export default function SignupPage() {
 
       if (result?.error) {
         setError("Account created but login failed. Please try logging in.")
-        router.push("/login")
+        router.push(billingReturnPath(window.location.search, "/login"))
       } else {
         // Arrived from a plan's "Get Started" button: continue straight to Stripe Checkout.
-        const params = new URLSearchParams(window.location.search)
-        const plan = params.get("plan")
-        if (plan) {
-          const res = await fetch("/api/stripe/checkout", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ plan, annual: params.get("annual") === "true" }),
-          }).catch(() => null)
-          const data = res?.ok ? await res.json().catch(() => null) : null
-          if (data?.url) {
-            window.location.assign(data.url)
-            return
-          }
-        }
-        router.push("/pricing")
-        router.refresh()
+        window.location.assign(billingReturnPath(window.location.search) + (checkoutIntent(window.location.search) ? "&resume=1" : ""))
       }
     } catch (err) {
       setError("Something went wrong")
@@ -158,7 +146,7 @@ export default function SignupPage() {
 
           <p className="text-sm text-gray-500 text-center">
             Already have an account?{" "}
-            <Link href="/login" className="text-gray-900 font-medium hover:underline">
+            <Link href={loginHref} className="text-gray-900 font-medium hover:underline">
               Log in
             </Link>
           </p>
@@ -196,4 +184,8 @@ export default function SignupPage() {
       </div>
     </div>
   )
+}
+
+export default function SignupPage() {
+  return <Suspense fallback={null}><SignupContent /></Suspense>
 }
