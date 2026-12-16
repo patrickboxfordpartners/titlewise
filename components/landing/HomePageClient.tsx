@@ -7,6 +7,7 @@ import StickyMobileCTA from "@/components/landing/StickyMobileCTA"
 import ThemeToggle from "@/components/ThemeToggle"
 import HomepageDemo from "@/components/landing/HomepageDemo"
 import HeroMesh from "@/components/landing/HeroMesh"
+import ProductTour from "@/components/landing/ProductTour"
 import { useThemeColors } from "@/lib/useThemeColors"
 
 /** Render the marketing homepage with its navigation and interactive sections. */
@@ -111,6 +112,7 @@ export default function HomePageClient() {
           .tw-features-grid { grid-template-columns: 1fr 1fr !important; }
           .tw-pricing-grid { grid-template-columns: 1fr 1fr !important; }
           .tw-how-grid { grid-template-columns: 1fr !important; }
+          .tw-tour-grid { grid-template-columns: 1fr !important; gap: 24px !important; }
           .tw-footer-grid { grid-template-columns: 1fr 1fr !important; row-gap: 32px !important; }
           .tw-hero-wrapper { padding: 100px 24px 80px !important; }
           .tw-hero-inner { max-width: 600px !important; }
@@ -216,6 +218,9 @@ export default function HomePageClient() {
           </div>
         </div>
       </section>
+
+      {/* Product tour: real app screens */}
+      <ProductTour c={c} />
 
       {/* Live 3-column demo */}
       <HomepageDemo />
