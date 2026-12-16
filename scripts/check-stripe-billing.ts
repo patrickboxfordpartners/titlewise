@@ -20,11 +20,16 @@ const ENV_NAMES: Record<PlanKey, [string, string]> = {
 }
 
 let failures = 0
+let sensitive = 0
 const fail = (msg: string) => { failures++; console.log(`  FAIL ${msg}`) }
 const ok = (msg: string) => console.log(`  ok   ${msg}`)
 
 async function main() {
   const key = process.env.STRIPE_SECRET_KEY?.trim() ?? ""
+  if (key === "[SENSITIVE]") {
+    console.log("FAIL STRIPE_SECRET_KEY is Sensitive in Vercel; export the live key in your shell before running this")
+    process.exit(1)
+  }
   if (!key) { console.log("FAIL STRIPE_SECRET_KEY is not set"); process.exit(1) }
   const live = key.startsWith("sk_live_") || key.startsWith("rk_live_")
   console.log(`Stripe key mode: ${live ? "live" : "test"}`)
@@ -48,6 +53,12 @@ async function main() {
       const label = `${envName} (${annual ? "annual" : "monthly"})`
       const priceId = process.env[envName]?.trim() ?? ""
       if (!priceId) { fail(`${label} is not set`); continue }
+      if (priceId === "[SENSITIVE]") {
+        // Vercel never returns Sensitive values from `vercel env pull`; only a deployed app can read them.
+        sensitive++
+        console.log(`  skip ${label} is set but Sensitive, so its value can't be checked here`)
+        continue
+      }
       try {
         const price = await stripe.prices.retrieve(priceId, { expand: ["product"] })
         const product = price.product as Stripe.Product | Stripe.DeletedProduct
@@ -81,7 +92,9 @@ async function main() {
     fail(`could not list portal configurations: ${(err as Error).message}`)
   }
 
-  console.log(failures ? `\n${failures} problem(s) found.` : "\nAll plans can be checked out.")
+  if (failures) console.log(`\n${failures} problem(s) found.`)
+  else if (sensitive) console.log(`\nNo problems found. ${sensitive} Sensitive price ID(s) could not be read here; confirm those plans on the deployed site.`)
+  else console.log("\nAll plans can be checked out.")
   process.exit(failures ? 1 : 0)
 }
 
