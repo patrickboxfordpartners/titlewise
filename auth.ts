@@ -3,7 +3,8 @@ import Credentials from "next-auth/providers/credentials"
 import { DrizzleAdapter } from "@auth/drizzle-adapter"
 import { db } from "@/lib/db"
 import { users } from "@/lib/db/schema"
-import { eq } from "drizzle-orm"
+import { sql } from "drizzle-orm"
+import { normalizeEmail } from "@/lib/normalize-email"
 import bcrypt from "bcryptjs"
 
 // The adapter inspects the client immediately. Skip it during builds that
@@ -26,12 +27,14 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: { label: "Password", type: "password" }
       },
       async authorize(credentials) {
-        if (!credentials?.email || !credentials?.password) {
+        const email = normalizeEmail(credentials?.email)
+        if (!email || !credentials?.password) {
           return null
         }
 
+        // Older accounts may have been stored with capital letters, so compare lowercased.
         const user = await db.query.users.findFirst({
-          where: eq(users.email, credentials.email as string)
+          where: sql`lower(${users.email}) = ${email}`
         })
 
         if (!user || !user.passwordHash) {

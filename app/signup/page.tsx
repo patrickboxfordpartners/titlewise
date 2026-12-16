@@ -80,6 +80,9 @@ function SignupContent() {
               <input
                 id="email"
                 type="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required

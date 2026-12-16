@@ -1,13 +1,15 @@
 import { NextResponse, after } from "next/server"
 import { db } from "@/lib/db"
 import { users } from "@/lib/db/schema"
-import { eq } from "drizzle-orm"
+import { sql } from "drizzle-orm"
+import { normalizeEmail } from "@/lib/normalize-email"
 import bcrypt from "bcryptjs"
 import { notifySignup } from "@/lib/postmark"
 
 export async function POST(req: Request) {
   try {
-    const { email, password, name, firmName } = await req.json()
+    const { email: rawEmail, password, name, firmName } = await req.json()
+    const email = normalizeEmail(rawEmail)
 
     if (!email || !password) {
       return NextResponse.json(
@@ -18,7 +20,7 @@ export async function POST(req: Request) {
 
     // Check if user exists
     const existingUser = await db.query.users.findFirst({
-      where: eq(users.email, email)
+      where: sql`lower(${users.email}) = ${email}`
     })
 
     if (existingUser) {
