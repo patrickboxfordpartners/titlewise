@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk"
 import { env } from "./env"
+import { openaiCreate, openaiEnabled, openaiStream } from "./openai"
 
 let client: Anthropic | undefined
 
@@ -19,9 +20,22 @@ function getAnthropic(): Anthropic {
   return client
 }
 
+// When OPENAI_API_KEY is set, routes keep calling `anthropic.messages.create/stream`
+// with Anthropic-shaped requests, and these are served by OpenAI instead.
+const openaiMessages = {
+  create: (params: Anthropic.MessageCreateParamsNonStreaming) => openaiCreate(params),
+  stream: (params: Anthropic.MessageCreateParamsNonStreaming) => openaiStream(params),
+}
+
+/** True when an AI provider key is configured. */
+export function aiConfigured(): boolean {
+  return openaiEnabled() || !!process.env.ANTHROPIC_API_KEY || !!process.env.AI_PROXY_KEY
+}
+
 export const anthropic: Anthropic = new Proxy({} as Anthropic, {
-  /** Forward property reads to the lazy client and bind methods to the real instance. */
+  /** Forward property reads to the configured provider and bind methods to the real instance. */
   get(_target, prop) {
+    if (prop === "messages" && openaiEnabled()) return openaiMessages
     const real = getAnthropic()
     const value = real[prop as keyof Anthropic]
     return typeof value === "function" ? (value as (...args: unknown[]) => unknown).bind(real) : value

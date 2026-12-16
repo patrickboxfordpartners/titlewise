@@ -489,7 +489,7 @@ export function WhitepaperContent() {
         drafts. An on-demand closing agent works across them when the attorney clicks Run Agent. TitleWise won the External Track at the Agent
         Natives Builders Hackathon in August 2026 with titlewise-agent, an MCP server that exposes
         document intelligence via the Model Context Protocol. The platform is built on Next.js 16,
-        deployed on Vercel, and uses Claude for document analysis. Every plan includes every tool,
+        deployed on Vercel, and uses OpenAI models for document analysis. Every plan includes every tool,
         including the on-demand closing agent.
       </p>
       <p

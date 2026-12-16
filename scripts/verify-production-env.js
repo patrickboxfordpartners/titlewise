@@ -163,7 +163,12 @@ checkRequired('WIRE_HASH_SECRET', /^.{32,}$/, { redact: true });
 
 // AI Services
 console.log(`\n${BLUE}━━━ AI Services ━━━${RESET}\n`);
-checkRequired('ANTHROPIC_API_KEY', /^sk-ant-/);
+if (process.env.OPENAI_API_KEY) {
+  checkRequired('OPENAI_API_KEY', /^sk-/, { redact: true });
+  checkOptional('OPENAI_MODEL', /^gpt-/);
+} else {
+  checkRequired('ANTHROPIC_API_KEY', /^sk-ant-/);
+}
 
 // Analytics (optional)
 console.log(`\n${BLUE}━━━ Analytics (Optional) ━━━${RESET}\n`);

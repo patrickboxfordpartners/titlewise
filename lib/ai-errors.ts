@@ -15,7 +15,8 @@ export function describeAiError(err: unknown): AiFailure {
     if (err.status === 401 || err.status === 403) {
       return { status: 502, reason: `auth_${err.status}`, message: "The AI service rejected TITLEwise's API key. Please contact support." }
     }
-    if (err.status === 400 && detail.includes("credit balance")) {
+    // Anthropic reports this as a 400 "credit balance" error; OpenAI as a 429 with a billing code.
+    if (/credit balance|credit_balance_exhausted|insufficient_quota|billing_hard_limit/.test(detail)) {
       return { status: 502, reason: "no_credits", message: "The AI service account is out of credits. Please contact support." }
     }
     if (err.status === 429) {

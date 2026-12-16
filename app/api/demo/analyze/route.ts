@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
-import Anthropic from "@anthropic-ai/sdk"
+import { anthropic, aiConfigured } from "@/lib/anthropic"
 
 const DEMO_FINDINGS = [
   { title: "Property Address", description: "18 Harbor View Drive, Portsmouth, NH 03801" },
@@ -24,18 +24,10 @@ export async function POST(req: NextRequest) {
     const buffer = Buffer.from(await file.arrayBuffer())
     const base64 = buffer.toString("base64")
 
-    if (!process.env.ANTHROPIC_API_KEY) {
+    if (!aiConfigured()) {
       await new Promise((r) => setTimeout(r, 1500))
       return NextResponse.json({ findings: DEMO_FINDINGS, demo: true })
     }
-
-    const opts: ConstructorParameters<typeof Anthropic>[0] = {
-      apiKey: process.env.ANTHROPIC_API_KEY,
-    }
-    if (process.env.ANTHROPIC_WORKSPACE_ID) {
-      opts.defaultHeaders = { "anthropic-workspace-id": process.env.ANTHROPIC_WORKSPACE_ID }
-    }
-    const anthropic = new Anthropic(opts)
 
     try {
       const message = await anthropic.messages.create({
