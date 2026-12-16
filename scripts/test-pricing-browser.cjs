@@ -65,6 +65,24 @@ async function main() {
         await context.close()
       }
     }
+    {
+      // Simulates returning from Stripe via the back button: the page comes back from the
+      // back/forward cache still showing "Redirecting..." (headless Chrome skips that cache).
+      const page = await browser.newPage()
+      await page.route("**/api/stripe/checkout", route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ url: "https://checkout.stripe.test/c" }) }))
+      // A 204 cancels the navigation and leaves the page in its "Redirecting..." state.
+      await page.route("https://checkout.stripe.test/**", route => route.fulfill({ status: 204 }))
+      await page.goto(`${origin}/pricing`)
+      await page.getByRole("button", { name: "Get Started", exact: true }).nth(2).click()
+      await page.getByRole("button", { name: "Redirecting...", exact: true }).waitFor()
+      assert.equal(await page.getByRole("switch").isDisabled(), true)
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })))
+      await page.getByRole("switch").click({ timeout: 3000 })
+      assert.equal(await page.getByRole("switch").getAttribute("aria-checked"), "true")
+      assert.equal(await page.getByRole("button", { name: "Get Started", exact: true }).nth(2).isEnabled(), true)
+      console.log("PASS back from checkout: buttons and toggle usable again")
+      await page.close()
+    }
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } })
     await page.route("**/api/stripe/checkout", route => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "Plan configuration unavailable" }) }))
     await page.goto(`${origin}/pricing?plan=solo&annual=true&resume=1`)
